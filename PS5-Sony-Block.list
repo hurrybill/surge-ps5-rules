@@ -1,0 +1,3 @@
+# Sony endpoints blocked by nanoPROXY, excluding its six allowlisted hosts or patterns.
+# Limit the source address in the consumer's Surge rule.
+AND,((OR,((DOMAIN-SUFFIX,playstation.com,extended-matching),(DOMAIN-SUFFIX,playstation.net,extended-matching),(DOMAIN-SUFFIX,psndl.net,extended-matching),(DOMAIN-WILDCARD,*.playstation.com.*,extended-matching),(DOMAIN-WILDCARD,*.playstation.net.*,extended-matching))),(NOT,((OR,((DOMAIN,feature.api.playstation.com,extended-matching),(DOMAIN-WILDCARD,*.stun.playstation.net,extended-matching),(DOMAIN-WILDCARD,stun.*.playstation.net,extended-matching),(DOMAIN,ena.net.playstation.net,extended-matching),(DOMAIN,post.net.playstation.net,extended-matching),(DOMAIN,gst.prod.dl.playstation.net,extended-matching))))))
