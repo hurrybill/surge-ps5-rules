@@ -1,3 +1,9 @@
-# Sony endpoints blocked by nanoPROXY, excluding its six allowlisted hosts or patterns.
+# Sony domain rules from nanoPROXY v0.0.1 [overrides] and [exceptions].
+# https://github.com/longlinrc/nanoPROXY/blob/v0.0.1/nanoproxy.ini.example
 # Limit the source address in the consumer's Surge rule.
+
+# Evaluate the requested hostname independently, as nanoPROXY does for CONNECT.
+AND,((OR,((DOMAIN-SUFFIX,playstation.com),(DOMAIN-SUFFIX,playstation.net),(DOMAIN-SUFFIX,psndl.net),(DOMAIN-WILDCARD,*.playstation.com.*),(DOMAIN-WILDCARD,*.playstation.net.*))),(NOT,((OR,((DOMAIN,feature.api.playstation.com),(DOMAIN-WILDCARD,*.stun.playstation.net),(DOMAIN-WILDCARD,stun.*.playstation.net),(DOMAIN,ena.net.playstation.net),(DOMAIN,post.net.playstation.net),(DOMAIN,gst.prod.dl.playstation.net))))))
+
+# Also recognize TLS SNI and HTTP Host when the client connects by IP.
 AND,((OR,((DOMAIN-SUFFIX,playstation.com,extended-matching),(DOMAIN-SUFFIX,playstation.net,extended-matching),(DOMAIN-SUFFIX,psndl.net,extended-matching),(DOMAIN-WILDCARD,*.playstation.com.*,extended-matching),(DOMAIN-WILDCARD,*.playstation.net.*,extended-matching))),(NOT,((OR,((DOMAIN,feature.api.playstation.com,extended-matching),(DOMAIN-WILDCARD,*.stun.playstation.net,extended-matching),(DOMAIN-WILDCARD,stun.*.playstation.net,extended-matching),(DOMAIN,ena.net.playstation.net,extended-matching),(DOMAIN,post.net.playstation.net,extended-matching),(DOMAIN,gst.prod.dl.playstation.net,extended-matching))))))
